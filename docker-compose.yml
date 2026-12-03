@@ -1,6 +1,9 @@
+name: deribit_index_price
+
 volumes:
   pgdata:
   rabbitmq_data:
+  
 services:
   db:
     image: postgres:17-alpine
@@ -12,7 +15,7 @@ services:
       - "${POSTGRES_PORT:-5432}:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
-      interval: 30s
+      interval: 5s
       timeout: 10s
       retries: 5
     restart: unless-stopped
@@ -37,3 +40,38 @@ services:
       timeout: 5s
       retries: 5
     restart: unless-stopped
+
+  app:
+    build: .
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      db: 
+        condition: service_healthy
+    restart: unless-stopped
+
+  celery-worker:
+    build: .
+    env_file:
+      - .env
+    command: celery -A app.proj_celery.celery_app:celery_app worker --loglevel=info
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+  celery-beat:
+    build: .
+    env_file:
+      - .env
+    command: celery -A app.proj_celery.celery_app:celery_app beat --loglevel=info
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+  

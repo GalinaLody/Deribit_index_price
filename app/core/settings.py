@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     postgres_server: str = 'localhost'
     postgres_port: int = 5432
 
-    # Настройки RabbitMQ и Celery
+    # Настройки RabbitMQ
     rabbitmq_user: str
     rabbitmq_password: SecretStr
     rabbitmq_server: str = 'localhost'
