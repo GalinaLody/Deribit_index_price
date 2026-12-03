@@ -21,8 +21,9 @@ class Settings(BaseSettings):
     rabbitmq_server: str = 'localhost'
     rabbitmq_port: int = Field(default=5672, ge=1, le=65535)
     rabbitmq_vhost: str = '/'
-    #celery_task_default_queue: str = Field(default='collect prices', min_length=1)
-    #celery_broker_heartbeat: int = Field(default=30, gt=0)
+
+    deribit_base_url: str
+    ticker_currency_list: list
 
     model_config = SettingsConfigDict(
         env_file='.env',

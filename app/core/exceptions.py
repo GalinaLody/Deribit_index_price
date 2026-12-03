@@ -1,2 +1,6 @@
 class DeribitError(Exception):
-    """Не удалосб получить данные от биржи Deribit."""
+    """Не удалось получить данные от биржи Deribit."""
+
+
+class PriceCollectorError(Exception):
+    """Ошибка сборщика цены валюты."""
