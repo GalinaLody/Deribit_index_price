@@ -1,7 +1,7 @@
 from collections.abc import Sequence
 from decimal import Decimal
 
-from sqlalchemy import select
+from sqlalchemy import Select, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.price import Price
@@ -12,6 +12,13 @@ class PriceCRUD:
     
     def __init__(self, session: AsyncSession) -> None:
         self.session = session
+
+    def get_all_prices(
+            self,
+            ticker: str
+    ) -> Select[Price]:
+        """Возвращает запрос записей указанной валюты (без выполнения)."""
+        return select(Price).where(Price.ticker == ticker)
 
     async def create(
             self,
@@ -36,24 +43,18 @@ class PriceCRUD:
             ticker: str,
     ) -> Sequence[Price]:
         """Возвращает все данные по указанной валюте."""
-        all_prices = await self.session.execute(
-            select(Price).where(
-                Price.ticker == ticker
-            ).order_by(Price.timestamp.asc())
-        )
-        return all_prices.scalars().all()
+        all_prices = self.get_all_prices(ticker).order_by(Price.timestamp.asc())
+        result = await self.session.execute(all_prices)
+        return result.scalars().all()
 
-    async def get_latest_price_ticker(
+    async def get_last_price_ticker(
             self,
             ticker: str,
     ) -> Price | None:
         """Возвращает последнюю цену указанной валюты"""
-        order_prices = await self.session.execute(
-            select(Price).where(
-                Price.ticker == ticker,
-            ).order_by(Price.timestamp.desc())
-        )
-        return order_prices.scalars().first()
+        all_prices = self.get_all_prices(ticker).order_by(Price.timestamp.desc())
+        result = await self.session.execute(all_prices)
+        return result.scalars().first()
 
     async def get_prices_ticker_by_period(
             self,
@@ -62,11 +63,11 @@ class PriceCRUD:
             timestamp_to: int,
     ) -> Sequence[Price]:
         """Возвращаяет цены указанной валюты в заданную дату."""
-        prices_ticker = await self.session.execute(
+        all_prices = await self.session.execute(
             select(Price).where(
                 Price.ticker == ticker,
                 timestamp_from <= Price.timestamp,
                 Price.timestamp <= timestamp_to
             ).order_by(Price.timestamp.asc())
         )
-        return prices_ticker.scalars().all()
+        return all_prices.scalars().all()

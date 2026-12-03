@@ -6,7 +6,7 @@ from app.models.price import TickerCurrency
 
 
 class PriceInfo(BaseModel):
-    """Класс схемы, описывающий полные данные о текущей цене валюты."""
+    """Класс схемы, описывающий полные данные о цене валюты."""
 
     id: int
     ticker: TickerCurrency
