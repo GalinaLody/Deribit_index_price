@@ -17,7 +17,9 @@ class PriceCollector:
         self.crud = crud
 
     async def collect(self, tickers: list[str]) -> None:
-        """Получает цену тикера и сохраняет в базу ticker, price и timestamp."""
+        """Получает цену тикера и сохраняет в базу ticker,
+        price и timestamp.
+        """
         timestamp = int(datetime.now(timezone.utc).timestamp())
         for ticker in tickers:
             try:

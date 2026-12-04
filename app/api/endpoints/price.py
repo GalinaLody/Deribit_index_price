@@ -1,5 +1,4 @@
 from collections.abc import Sequence
-from datetime import date
 
 from fastapi import APIRouter, Depends, Query
 from typing import Annotated
@@ -13,6 +12,7 @@ from app.api.validators import ValidatorDateDep
 
 router = APIRouter()
 
+
 @router.get(
     '',
     response_model=list[PriceInfo],
@@ -23,7 +23,7 @@ async def get_all_prices(
     service: PriceService = Depends(get_price_service)
 ) -> Sequence[Price]:
     """Получение списка цен заданной валюты.
-    
+
     Возвращает список цен указанной валюты или сообщает,
     что цены не найдены.
     """
@@ -40,7 +40,7 @@ async def get_latest_price(
     service: PriceService = Depends(get_price_service)
 ) -> Price:
     """Получение последней цены заданной валюты.
-        
+
     Возвращает последнюю цену указанной валюты или сообщает,
     что цены не найдены.
     """
@@ -56,7 +56,10 @@ async def get_prices_by_date(
     ticker: TickerCurrency,
     day: Annotated[
         ValidatorDateDep,
-        Query(description='Дата в формате ДД.MM.ГГГГ', examples=['03.12.2026']),
+        Query(
+            description='Дата в формате ДД.MM.ГГГГ',
+            examples=['03.12.2026']
+        ),
     ],
     service: PriceService = Depends(get_price_service)
 ) -> Sequence[Price]:

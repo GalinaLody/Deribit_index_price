@@ -1,1 +1,1 @@
-from app.api.endpoints.price import router as price_router #noqa
+from app.api.endpoints.price import router as price_router  # noqa

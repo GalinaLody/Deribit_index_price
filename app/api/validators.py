@@ -10,7 +10,9 @@ def normalize_date(value: str):
         try:
             return datetime.strptime(value, '%d.%m.%Y').date()
         except ValueError as exc:
-            raise ValueError('Некорректный формат даты. Используйте ДД.MM.ГГГГ') from exc
+            raise ValueError(
+                'Некорректный формат даты. Используйте ДД.MM.ГГГГ'
+            ) from exc
     return value
 
 

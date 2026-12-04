@@ -1,6 +1,11 @@
 from sqlalchemy import MetaData, Integer
-from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, create_async_engine, async_sessionmaker
-from sqlalchemy.orm import DeclarativeBase, declared_attr, Mapped, mapped_column
+from sqlalchemy.ext.asyncio import (
+    AsyncEngine, AsyncSession,
+    create_async_engine, async_sessionmaker
+)
+from sqlalchemy.orm import (
+    DeclarativeBase, declared_attr, Mapped, mapped_column
+)
 
 
 def create_engine(db_url: str) -> AsyncEngine:
@@ -11,7 +16,9 @@ def create_engine(db_url: str) -> AsyncEngine:
     )
 
 
-def create_session_maker(async_engine: AsyncEngine) -> async_sessionmaker[AsyncSession]:
+def create_session_maker(
+        async_engine: AsyncEngine
+) -> async_sessionmaker[AsyncSession]:
     """Создает фабрику сессий."""
     return async_sessionmaker(
         async_engine,
@@ -21,7 +28,7 @@ def create_session_maker(async_engine: AsyncEngine) -> async_sessionmaker[AsyncS
 
 class Base(DeclarativeBase):
     """Базовый класс модели.
-    
+
     Устанавливает шаблон имени индексов и ограничени.
     Для ограничения: имя таблицы + свое имя ограничения.
     Для индекса: имя таблицы + имя первой колонки индекса.

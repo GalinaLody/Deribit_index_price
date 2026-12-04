@@ -31,5 +31,3 @@ class DeribitClient:
             raise DeribitError(data['error']['message'])
         price = data['result']['index_price']
         return Decimal(str(price))
-        
-

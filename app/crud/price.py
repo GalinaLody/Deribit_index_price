@@ -9,7 +9,7 @@ from app.models.price import Price
 
 class PriceCRUD:
     """CRUD-операции с моделью Price."""
-    
+
     def __init__(self, session: AsyncSession) -> None:
         self.session = session
 
@@ -27,7 +27,7 @@ class PriceCRUD:
             timestamp: int,
     ) -> Price:
         """Создает объект модели Price."""
- 
+
         db_obj = Price(
             ticker=ticker,
             price=price,
@@ -43,7 +43,9 @@ class PriceCRUD:
             ticker: str,
     ) -> Sequence[Price]:
         """Возвращает все данные по указанной валюте."""
-        all_prices = self.get_all_prices(ticker).order_by(Price.timestamp.asc())
+        all_prices = self.get_all_prices(
+            ticker
+        ).order_by(Price.timestamp.asc())
         result = await self.session.execute(all_prices)
         return result.scalars().all()
 
@@ -52,7 +54,9 @@ class PriceCRUD:
             ticker: str,
     ) -> Price | None:
         """Возвращает последнюю цену указанной валюты"""
-        all_prices = self.get_all_prices(ticker).order_by(Price.timestamp.desc())
+        all_prices = self.get_all_prices(
+            ticker
+        ).order_by(Price.timestamp.desc())
         result = await self.session.execute(all_prices)
         return result.scalars().first()
 
